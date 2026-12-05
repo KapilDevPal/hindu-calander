@@ -48,3 +48,6 @@ keystore.properties
 *.keystore
 credentials.json
 .secrets/
+
+# Local release kit (contains signing keys) - never commit
+release-kit/
