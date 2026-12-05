@@ -118,6 +118,30 @@ try {
     const q = new URLSearchParams({ shot: `/marketing/raw/${s.file}.png`, title: s.title, sub: s.sub, dark: s.dark ? '1' : '0' });
     await shoot(send, `${base}/marketing/screenshot.html?${q}`, path.join(OUT, `phone-screenshot-${String(i + 1).padStart(2, '0')}-${s.file}-1080x1920.jpg`), 1080, 1920);
   }
+
+  // --- App Store: iPhone 6.9" (1320 × 2868). Captures at iPhone ratio live in marketing/raw-ios/.
+  // The "apps" screen is skipped: Play Store links are hidden on iOS.
+  const IOS_OUT = path.join(ROOT, 'app-store-assets');
+  fs.mkdirSync(IOS_OUT, { recursive: true });
+  const zoom = 1320 / 1080;
+  const designH = 2868 / zoom;
+  const phoneH = Math.round(776 * (844 / 390) + 44); // matches 390×844 captures
+  let n = 0;
+  for (const s of SCREENSHOTS.filter((x) => x.file !== 'apps')) {
+    const raw = path.join(ROOT, 'marketing/raw-ios', `${s.file}.png`);
+    if (!fs.existsSync(raw)) {
+      console.warn('· skipped (no iOS capture):', path.relative(ROOT, raw));
+      continue;
+    }
+    n += 1;
+    const sub = s.file === 'apps' ? '' : s.sub;
+    const q = new URLSearchParams({
+      shot: `/marketing/raw-ios/${s.file}.png`, title: s.title, sub, dark: s.dark ? '1' : '0',
+      zoom: String(zoom), h: String(designH), ph: String(phoneH), ch: String(Math.floor(designH - phoneH - 80)),
+    });
+    await shoot(send, `${base}/marketing/screenshot.html?${q}`,
+      path.join(IOS_OUT, `iphone-6.9-screenshot-${String(n).padStart(2, '0')}-${s.file}-1320x2868.jpg`), 1320, 2868);
+  }
   ws.close();
 } finally {
   chrome.kill();
