@@ -41,3 +41,10 @@ example
 # generated native folders
 /ios
 /android
+
+# Signing secrets
+keystore.properties
+*.jks
+*.keystore
+credentials.json
+.secrets/

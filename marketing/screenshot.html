@@ -1,0 +1,45 @@
+<!doctype html>
+<!--
+  Play Store phone screenshot frame, 1080 × 1920.
+  Query params: shot (image path), title, sub, dark (1 = saffron background)
+  Render: node marketing/render.mjs
+-->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1080px; height: 1920px; overflow: hidden; }
+  body {
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+    background: #F4F5F7; color: #111418;
+    display: flex; flex-direction: column; align-items: center;
+  }
+  body.dark { background: #F26A1B; color: #fff; }
+  .caption { text-align: center; padding: 120px 80px 0; height: 400px; }
+  .title { font-size: 68px; white-space: nowrap; font-weight: 800; line-height: 1.08; letter-spacing: -1px; }
+  .sub { font-size: 38px; font-weight: 500; margin-top: 22px; color: #5F6670; }
+  body.dark .sub { color: rgba(255,255,255,.9); }
+  .phone {
+    width: 820px; height: 1640px; border-radius: 86px; background: #111418;
+    padding: 22px; box-shadow: 0 40px 90px rgba(17,20,24,.28);
+  }
+  .screen { width: 100%; height: 100%; border-radius: 66px; overflow: hidden; background: #fff; }
+  .screen img { width: 100%; height: 100%; object-fit: cover; object-position: top; display: block; }
+</style>
+</head>
+<body>
+  <div class="caption">
+    <div class="title" id="title"></div>
+    <div class="sub" id="sub"></div>
+  </div>
+  <div class="phone"><div class="screen"><img id="shot" alt="" /></div></div>
+  <script>
+    const q = new URLSearchParams(location.search);
+    document.getElementById('title').textContent = q.get('title') || '';
+    document.getElementById('sub').textContent = q.get('sub') || '';
+    document.getElementById('shot').src = q.get('shot') || '';
+    if (q.get('dark') === '1') document.body.classList.add('dark');
+  </script>
+</body>
+</html>

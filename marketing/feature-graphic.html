@@ -1,0 +1,68 @@
+<!doctype html>
+<!-- Google Play feature graphic, 1024 × 500. Render: node marketing/render.mjs -->
+<html>
+<head>
+<meta charset="utf-8" />
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1024px; height: 500px; overflow: hidden; }
+  body {
+    font-family: 'Noto Sans', 'Noto Sans Devanagari', sans-serif;
+    background: #FFFFFF;
+    position: relative;
+  }
+  .band {
+    position: absolute; inset: 0 0 0 auto; width: 470px;
+    background: #F26A1B;
+  }
+  .band::after {
+    content: ''; position: absolute; left: -120px; top: 0; bottom: 0; width: 240px;
+    background: #F26A1B; transform: skewX(-12deg);
+  }
+  .copy { position: absolute; left: 64px; top: 70px; width: 470px; }
+  .brand { display: flex; align-items: center; gap: 18px; }
+  .brand img { width: 96px; height: 96px; border-radius: 22px; box-shadow: 0 6px 18px rgba(0,0,0,.12); }
+  .name { font-size: 40px; font-weight: 800; color: #111418; line-height: 1.05; letter-spacing: -0.5px; }
+  .hindi { font-family: 'Noto Sans Devanagari', sans-serif; font-size: 24px; color: #5F6670; font-weight: 600; margin-top: 4px; }
+  .year {
+    display: inline-block; margin-top: 30px; font-size: 64px; font-weight: 800; color: #F26A1B;
+    letter-spacing: 2px; line-height: 1;
+  }
+  .chips { display: flex; gap: 10px; margin-top: 26px; flex-wrap: wrap; }
+  .chip {
+    font-size: 17px; font-weight: 700; color: #1F2328; background: #F4F5F7;
+    border: 1px solid #E1E4E8; border-radius: 999px; padding: 8px 16px;
+  }
+  .pages { position: absolute; right: 70px; top: 40px; width: 380px; height: 420px; }
+  .page {
+    position: absolute; width: 230px; border-radius: 12px; overflow: hidden;
+    border: 6px solid #fff; box-shadow: 0 18px 40px rgba(0,0,0,.28);
+  }
+  .page img { display: block; width: 100%; }
+  .p1 { left: 0; top: 40px; transform: rotate(-8deg); }
+  .p2 { right: 0; top: 0; transform: rotate(6deg); }
+</style>
+</head>
+<body>
+  <div class="band"></div>
+  <div class="copy">
+    <div class="brand">
+      <img src="../assets/images/icon.png" alt="" />
+      <div>
+        <div class="name">Hindu Calendar</div>
+        <div class="hindi">हिन्दू पंचांग</div>
+      </div>
+    </div>
+    <div class="year">2027</div>
+    <div class="chips">
+      <span class="chip">All 12 months</span>
+      <span class="chip">Zoom to read</span>
+      <span class="chip">Works offline</span>
+    </div>
+  </div>
+  <div class="pages">
+    <div class="page p1"><img src="../assets/calendar/2027/thumbs/march.jpg" alt="" /></div>
+    <div class="page p2"><img src="../assets/calendar/2027/thumbs/january.jpg" alt="" /></div>
+  </div>
+</body>
+</html>

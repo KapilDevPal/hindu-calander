@@ -1,26 +1,37 @@
 {
   "expo": {
-    "name": "app-scaffold",
-    "slug": "app-scaffold",
+    "name": "Hindu Calendar",
+    "slug": "hindu-calendar",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "appscaffold",
-    "userInterfaceStyle": "automatic",
+    "scheme": "hinducalendar",
+    "userInterfaceStyle": "light",
+    "backgroundColor": "#F4F5F7",
     "ios": {
-      "icon": "./assets/expo.icon"
+      "bundleIdentifier": "new.hindu.calendar",
+      "buildNumber": "1",
+      "supportsTablet": true
     },
     "android": {
+      "package": "new.hindu.calendar",
+      "versionCode": 1,
       "adaptiveIcon": {
-        "backgroundColor": "#E6F4FE",
+        "backgroundColor": "#E8711A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
         "backgroundImage": "./assets/images/android-icon-background.png",
         "monochromeImage": "./assets/images/android-icon-monochrome.png"
       },
+      "blockedPermissions": [
+        "android.permission.RECORD_AUDIO",
+        "android.permission.SYSTEM_ALERT_WINDOW",
+        "android.permission.READ_EXTERNAL_STORAGE",
+        "android.permission.WRITE_EXTERNAL_STORAGE"
+      ],
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "server",
+      "output": "static",
       "favicon": "./assets/images/favicon.png"
     },
     "plugins": [
@@ -28,9 +39,16 @@
       [
         "expo-splash-screen",
         {
-          "backgroundColor": "#208AEF",
+          "backgroundColor": "#F4F5F7",
           "image": "./assets/images/splash-icon.png",
-          "imageWidth": 76
+          "imageWidth": 160
+        }
+      ],
+      "./plugins/withReleaseSigning",
+      [
+        "./plugins/withAndroidNamespace",
+        {
+          "namespace": "newhindu.calendar"
         }
       ]
     ],

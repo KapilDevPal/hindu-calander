@@ -1,56 +1,43 @@
-# Welcome to your Expo app 👋
+# Hindu Calendar (हिन्दू पंचांग) — 2027
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+A fully offline digital version of a printed Hindu calendar, built with Expo (SDK 58), Expo Router and TypeScript.
+The bundled photos of each month's front and back pages are the source of truth. The app does no Panchang calculation, has no backend, and makes no network calls.
 
-## Get started
-
-1. Install dependencies
-
-   ```bash
-   npm install
-   ```
-
-2. Start the app
-
-   ```bash
-   npx expo start
-   ```
-
-In the output, you'll find options to open the app in a
-
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
-
-You can start developing by editing the files inside the **src/app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
+## Run
 
 ```bash
-npm run reset-project
+npm install
+npx expo start        # then press a (Android), i (iOS) or scan the QR code with Expo Go
 ```
 
-This command will move the starter code to the **example** directory and create a blank **src/app** directory where you can start developing.
+Checks: `npm run typecheck`, `npx expo lint`, `npx expo-doctor`.
 
-### Other setup steps
+## Structure
 
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
+```
+app/
+  _layout.tsx         Root stack + gesture handler root
+  index.tsx           Home: logo, year, 3-column month grid
+  month/[id].tsx      Month detail: Front/Back tabs, zoom viewer, prev/next
+components/
+  MonthCard.tsx       Grid card (thumbnail + name)
+  CalendarTabs.tsx    Front / Back segmented tabs
+  CalendarViewer.tsx  Horizontal pager for the two sides (locks while zoomed)
+  ZoomableImage.tsx   Pinch, double-tap zoom and pan (Gesture Handler v3 + Reanimated)
+  AppLogo.tsx, Ornament.tsx, Chevron.tsx
+constants/
+  months.ts           ← the only place image paths are listed
+  theme.ts            Colours, spacing, typography
+assets/calendar/2027/
+  <month>-front.jpg, <month>-back.jpg   (~2800px tall, for zooming)
+  thumbs/<month>.jpg                    (360px wide, for the grid)
+```
 
-## Learn more
+## Replacing or updating images
 
-To learn more about developing your project with Expo, look at the following resources:
+1. Overwrite the files in `assets/calendar/2027/`, keeping the same names. Images are shown with `contentFit="contain"`, so any aspect ratio works.
+2. Regenerate the thumbnail for each month you changed, for example with ImageMagick:
+   `magick january-front.jpg -thumbnail 360x -quality 80 thumbs/january.jpg`
+3. For a new year, add a new folder and update `CALENDAR_YEAR` and the `require()` paths in `constants/months.ts`.
 
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Keep full-size images at about 2800px tall or less. Larger images make the app bigger and use more memory when zoomed, with little visible gain.
