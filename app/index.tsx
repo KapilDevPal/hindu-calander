@@ -9,8 +9,11 @@ import { AppLogo } from '@/components/AppLogo';
 import { Chevron } from '@/components/Chevron';
 import { MonthCard } from '@/components/MonthCard';
 import { MoreApps } from '@/components/MoreApps';
+import { BannerAdSlot } from '@/components/ads/BannerAdSlot';
+import { NativeAdCard } from '@/components/ads/NativeAdCard';
 import { CALENDAR_YEAR, MONTHS, type CalendarMonth } from '@/constants/months';
 import { colors, fonts, radius, shadow, spacing } from '@/constants/theme';
+import { showPrivacyOptions, usePrivacyOptionsRequired } from '@/lib/ads';
 import { maybeAskForReview, openRatingPage } from '@/lib/store';
 
 const COLUMNS = 3;
@@ -109,8 +112,10 @@ function ListHeader({ featured }: { featured: Featured }) {
 }
 
 function ListFooter() {
+  const privacyOptionsRequired = usePrivacyOptionsRequired();
   return (
     <View style={styles.footer}>
+      <NativeAdCard />
       {SHOW_PLAY_LINKS && <MoreApps />}
       {CAN_RATE && (
         <Pressable
@@ -124,6 +129,13 @@ function ListFooter() {
           </Text>
           <Text style={styles.rateText} maxFontSizeMultiplier={1.3}>
             Enjoying the app? Rate us
+          </Text>
+        </Pressable>
+      )}
+      {privacyOptionsRequired && (
+        <Pressable onPress={showPrivacyOptions} accessibilityRole="button" hitSlop={8}>
+          <Text style={styles.privacyLink} maxFontSizeMultiplier={1.3}>
+            Ad privacy settings
           </Text>
         </Pressable>
       )}
@@ -160,6 +172,9 @@ export default function HomeScreen() {
         initialNumToRender={12}
         ListFooterComponent={<ListFooter />}
       />
+      <SafeAreaView edges={['bottom']} style={styles.bannerArea}>
+        <BannerAdSlot />
+      </SafeAreaView>
     </SafeAreaView>
   );
 }
@@ -209,6 +224,9 @@ const styles = StyleSheet.create({
     fontWeight: '700',
     color: colors.accent,
     letterSpacing: 0.5,
+  },
+  bannerArea: {
+    backgroundColor: colors.surface,
   },
   flatList: {
     flex: 1,
@@ -312,6 +330,13 @@ const styles = StyleSheet.create({
     fontSize: 14,
     fontWeight: '600',
     color: colors.heading,
+  },
+  privacyLink: {
+    textAlign: 'center',
+    fontSize: 13,
+    color: colors.textMuted,
+    textDecorationLine: 'underline',
+    paddingVertical: spacing.sm,
   },
   pressed: {
     opacity: 0.85,

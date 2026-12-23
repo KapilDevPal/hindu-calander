@@ -15,6 +15,7 @@ import {
 } from '@/constants/months';
 import { colors, fonts, radius, spacing } from '@/constants/theme';
 import { recordMonthView } from '@/lib/store';
+import { BannerAdSlot } from '@/components/ads/BannerAdSlot';
 
 function goBack() {
   if (router.canGoBack()) router.back();
@@ -86,6 +87,8 @@ function MonthContent({ month, index }: { month: CalendarMonth; index: number })
         <NavButton label={prev?.name} direction="left" onPress={prev ? () => goTo(prev) : undefined} />
         <NavButton label={next?.name} direction="right" onPress={next ? () => goTo(next) : undefined} />
       </View>
+
+      <BannerAdSlot />
     </SafeAreaView>
   );
 }

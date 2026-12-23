@@ -26,7 +26,7 @@ export const SCREENSHOTS = [
   { file: 'month', title: 'Crystal-clear pages', sub: 'Exactly as printed — nothing missing' },
   { file: 'zoom', title: 'Zoom into every detail', sub: 'Pinch, double-tap or use the + button', dark: true },
   { file: 'back', title: 'Front and back pages', sub: 'Tap “Back” or simply swipe' },
-  { file: 'apps', title: 'Works offline, no ads', sub: 'Plus our Mandirpedia & Hanuman Chalisa apps' },
+  { file: 'apps', title: 'Works offline, free to use', sub: 'Plus our Mandirpedia & Hanuman Chalisa apps' },
 ];
 
 const TYPES = { '.html': 'text/html; charset=utf-8', '.png': 'image/png', '.jpg': 'image/jpeg', '.mjs': 'text/javascript' };

@@ -2,7 +2,7 @@
   "expo": {
     "name": "Hindu Calendar",
     "slug": "hindu-calendar",
-    "version": "1.0.0",
+    "version": "1.1.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
     "scheme": "hinducalendar",
@@ -17,7 +17,7 @@
     },
     "android": {
       "package": "new.hindu.calendar",
-      "versionCode": 1,
+      "versionCode": 3,
       "adaptiveIcon": {
         "backgroundColor": "#E8711A",
         "foregroundImage": "./assets/images/android-icon-foreground.png",
@@ -52,7 +52,16 @@
         {
           "namespace": "newhindu.calendar"
         }
-      ]
+      ],
+      [
+        "react-native-google-mobile-ads",
+        {
+          "androidAppId": "ca-app-pub-8048322787870165~6828765551",
+          "iosAppId": "ca-app-pub-3940256099942544~1458002511",
+          "delayAppMeasurementInit": true
+        }
+      ],
+      "expo-status-bar"
     ],
     "experiments": {
       "typedRoutes": true,
