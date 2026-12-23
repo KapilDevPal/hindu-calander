@@ -36,11 +36,11 @@ npm install
 # 2. Regenerate the native android/ project from app.json + plugins
 npx expo prebuild --platform android --clean
 
-# 3. Build the signed release bundle (ARM only: covers real phones, about 2× faster)
+# 3. Build the signed release bundle (all 4 architectures)
 cd android
-./gradlew bundleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
-#    Or include x86/x86_64 too (emulators, some Chromebooks). Slower:
-#    ./gradlew bundleRelease
+./gradlew bundleRelease
+#    Faster, ARM phones only (fine for Play):
+#    ./gradlew bundleRelease -PreactNativeArchitectures=armeabi-v7a,arm64-v8a
 
 # 4. The file to upload to Play Console:
 ls -lh app/build/outputs/bundle/release/app-release.aab

@@ -29,7 +29,7 @@ Everything needed to fill in the Google Play Console for this app. Text you can 
 | Website | `<OPTIONAL WEBSITE>` |
 | Privacy policy URL | https://docs.google.com/document/d/1dxdWuLQPcRcTZayTe5Upw1QUhEb8Kt0nwFrFiT39ZFU/edit?tab=t.0 (must be shared as "Anyone with the link: Viewer" and must contain the ads text in section 9) |
 | Package name | `new.hindu.calendar` |
-| Version name / code | `1.0.0` / `1` |
+| Version name / code | `1.1.1` / `4` |
 
 **Language note:** the calendar content is in Hindi and the app interface is in English. Use English (India) as the default listing, and add a Hindi (hi-IN) translation of the listing text (section 3) so the app shows up in Hindi searches.
 
@@ -175,6 +175,10 @@ In the Play Console you can also cross-promote them from the **Store presence â†
 - The **"Enjoying the app? Rate us"** card at the bottom of the home screen always opens the Play Store page, because Play's rules say a rating button must not rely on the in-app sheet.
 
 ## 6. Release notes
+
+### v1.1.1 (versionCode 4)
+
+Use the same notes as v1.1.0 below. v1.1.0 never passed review: it crashed on launch because R8 stripped WorkManager's database class (pulled in by AdMob). 1.1.1 fixes that with keep rules in `app.json` (`expo-build-properties`).
 
 ### v1.1.0 (versionCode 3)
 
